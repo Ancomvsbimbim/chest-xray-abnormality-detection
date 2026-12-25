@@ -1,0 +1,33 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b1117;
+  --panel: #111923;
+  --panel-alt: #162130;
+  --border: #243244;
+  --text: #e6edf3;
+  --muted: #93a4b8;
+  --accent: #38bdf8;
+  --accent-strong: #0284c7;
+  --danger: #f97316;
+  --danger-bg: rgba(249, 115, 22, 0.12);
+  --ok: #22c55e;
+  --ok-bg: rgba(34, 197, 94, 0.12);
+  --warn: #facc15;
+  --warn-bg: rgba(250, 204, 21, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, 'Segoe UI', Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+button {
+  font-family: inherit;
+}

@@ -3,6 +3,7 @@ data/raw/*
 !data/raw/.gitkeep
 data/processed/*
 !data/processed/.gitkeep
+demo_samples/
 *.dcm
 *.dicom
 
@@ -38,3 +39,4 @@ frontend/.env
 Thumbs.db
 .env
 *.docx
+runs/

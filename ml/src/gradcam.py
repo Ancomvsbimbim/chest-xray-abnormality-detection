@@ -16,14 +16,17 @@ class GradCAM:
         self.gradients = None
         self._handles = [
             target_layer.register_forward_hook(self._save_activation),
-            target_layer.register_full_backward_hook(self._save_gradient),
         ]
 
     def _save_activation(self, module, inp, out):
+        # Dùng tensor hook thay vì register_full_backward_hook để tránh lỗi
+        # inplace F.relu(features, inplace=True) ngay sau norm5 trong DenseNet121.
         self.activations = out.detach()
+        if out.requires_grad:
+            out.register_hook(self._save_gradient)
 
-    def _save_gradient(self, module, grad_inp, grad_out):
-        self.gradients = grad_out[0].detach()
+    def _save_gradient(self, grad):
+        self.gradients = grad.detach()
 
     def remove(self):
         for h in self._handles:

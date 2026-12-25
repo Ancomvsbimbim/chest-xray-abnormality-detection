@@ -1,4 +1,4 @@
-﻿# Dữ liệu y tế & ảnh (KHÔNG đẩy lên GitHub)
+# Dữ liệu y tế & ảnh (KHÔNG đẩy lên GitHub)
 data/raw/*
 !data/raw/.gitkeep
 data/processed/*

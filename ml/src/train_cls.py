@@ -234,12 +234,13 @@ def save_plots(history, targets, probs, detailed):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--arch", default="densenet121", choices=["densenet121", "resnet50"])
-    parser.add_argument("--img-size", type=int, default=320)
-    parser.add_argument("--batch-size", type=int, default=16)
-    parser.add_argument("--epochs", type=int, default=8)
-    parser.add_argument("--lr", type=float, default=3e-4)
-    parser.add_argument("--num-workers", type=int, default=2)
+    parser.add_argument("--img-size", type=int, default=224)
+    parser.add_argument("--batch-size", type=int, default=32)
+    parser.add_argument("--epochs", type=int, default=5)
+    parser.add_argument("--lr", type=float, default=1e-4)
+    parser.add_argument("--num-workers", type=int, default=4)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--amp", action="store_true", help="Bật fp16 AMP (mặc định tắt để tránh NaN trên Quadro T1000)")
     args = parser.parse_args()
 
     MODELS_DIR.mkdir(parents=True, exist_ok=True)
@@ -248,7 +249,7 @@ def main():
 
     seed_everything(args.seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    use_amp = device.type == "cuda"
+    use_amp = bool(args.amp and device.type == "cuda")
     print(f"Device: {device} | AMP: {use_amp} | Arch: {args.arch} | ImgSize: {args.img_size} | Batch: {args.batch_size} | Epochs: {args.epochs}")
 
     splits = load_splits()
@@ -303,8 +304,12 @@ def main():
             optimizer.zero_grad(set_to_none=True)
             with torch.amp.autocast("cuda", enabled=use_amp):
                 logits = model(imgs)
-                loss = criterion(logits, targets)
+            loss = criterion(logits.float(), targets.float())
+            if not torch.isfinite(loss):
+                raise RuntimeError(f"Loss không hợp lệ ({loss.item()}) tại epoch {epoch}. Hãy giảm learning rate hoặc tắt AMP.")
             scaler.scale(loss).backward()
+            scaler.unscale_(optimizer)
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 2.0)
             scaler.step(optimizer)
             scaler.update()
             running_loss += loss.item() * imgs.size(0)

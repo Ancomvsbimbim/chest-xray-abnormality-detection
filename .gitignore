@@ -1,0 +1,40 @@
+﻿# Dữ liệu y tế & ảnh (KHÔNG đẩy lên GitHub)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+*.dcm
+*.dicom
+
+# Trọng số mô hình & file đầu ra nặng
+models/*
+!models/.gitkeep
+outputs/figures/*
+!outputs/figures/.gitkeep
+outputs/logs/*
+!outputs/logs/.gitkeep
+*.pt
+*.pth
+*.onnx
+*.ckpt
+
+# Python & môi trường ảo
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.db
+*.sqlite3
+
+# Node / React
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+
+# Hệ thống & IDE
+.vscode/
+.DS_Store
+Thumbs.db
+.env
+*.docx

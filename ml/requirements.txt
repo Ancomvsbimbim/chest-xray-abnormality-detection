@@ -1,0 +1,9 @@
+# Cài PyTorch CUDA trước:
+# pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+numpy
+pillow
+opencv-python-headless
+pydicom
+scikit-learn
+matplotlib
+tqdm
